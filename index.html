@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>⚡ EmployX</h2>
+        <p class="menu-title">MENU</p>
+        <a class="active" href="#">▦ Dashboard</a>
+        <a href="#employees">♙ Employees</a>
+        <a href="#departments">▤ Departments</a>
+
+        <div class="sidebar-bottom">
+            <h3>Employee Portal</h3>
+            <p>Manage your team efficiently.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <h1>Employee Dashboard</h1>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+            <button class="add-btn" onclick="openModal()">+ Add Employee</button>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Employees</span>
+                <h2 id="totalEmployees">0</h2>
+                <p>👥 Company workforce</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Active Employees</span>
+                <h2 id="activeEmployees">0</h2>
+                <p>🟢 Currently active</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Departments</span>
+                <h2 id="totalDepartments">0</h2>
+                <p>🏢 Business divisions</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Average Salary</span>
+                <h2 id="averageSalary">₹0</h2>
+                <p>💰 Monthly average</p>
+            </div>
+
+        </section>
+
+        <section class="employee-section" id="employees">
+
+            <div class="section-header">
+                <div>
+                    <h2>Employee Directory</h2>
+                    <p>Manage and organize your employees.</p>
+                </div>
+
+                <button class="export-btn" onclick="exportCSV()">↓ Export CSV</button>
+            </div>
+
+            <input type="text" id="searchInput"
+                placeholder="🔍 Search by name, email or role..."
+                oninput="renderEmployees()">
+
+            <div class="filters" id="departments">
+                <button class="filter active" onclick="filterDepartment('All',this)">All</button>
+                <button class="filter" onclick="filterDepartment('IT',this)">IT</button>
+                <button class="filter" onclick="filterDepartment('HR',this)">HR</button>
+                <button class="filter" onclick="filterDepartment('Finance',this)">Finance</button>
+                <button class="filter" onclick="filterDepartment('Marketing',this)">Marketing</button>
+                <button class="filter" onclick="filterDepartment('Sales',this)">Sales</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>ROLE</th>
+                            <th>DEPARTMENT</th>
+                            <th>SALARY</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage"></p>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Employee Modal -->
+
+<div class="modal" id="employeeModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Employee</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="employeeForm">
+
+            <input type="hidden" id="employeeId">
+
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter email" required>
+
+            <label>Job Role</label>
+            <input type="text" id="role" placeholder="Enter job role" required>
+
+            <label>Department</label>
+            <select id="department" required>
+                <option value="">Select Department</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Sales</option>
+            </select>
+
+            <label>Monthly Salary (₹)</label>
+            <input type="number" id="salary" min="1" placeholder="Enter salary" required>
+
+            <label>Status</label>
+            <select id="status">
+                <option>Active</option>
+                <option>Inactive</option>
+            </select>
+
+            <button type="submit" class="save-btn">Save Employee</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
